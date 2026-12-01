@@ -28,5 +28,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run build
+      - run: pnpm --filter @workspace/mockup-sandbox build
+        env:
+          PORT: '18239'
+          BASE_PATH: /
       - run: pnpm run verify:release
