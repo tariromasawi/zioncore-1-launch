@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Celestial Command · ZionCore</title>
+  <meta name="description" content="Throne Resonance Panel — additive celestial status layer for ZionCore Frequency Intelligence. Authority of HRH Saint Tariro Masawi." />
+  <meta name="robots" content="noindex" />
+  <style>
+    :root {
+      --bg: #0b0f14; --surface: #121820; --border: #1e2a38;
+      --text: #e8eef5; --muted: #8b9bb0; --accent: #7dd3c0; --ok: #3dd68c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 2rem 1.25rem;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    .kicker { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+    h1 { margin: 0.3rem 0 0.5rem; font-size: 1.6rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.95rem; line-height: 1.45; margin-bottom: 1.5rem; }
+    .matrix { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .matrix span {
+      font-weight: 600; letter-spacing: 0.06em; padding: 0.35rem 0.75rem;
+      border-radius: 999px; background: rgba(125,211,192,0.08);
+      border: 1px solid rgba(125,211,192,0.25); color: var(--accent); font-size: 0.85rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem;
+    }
+    .card .idx { display: block; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .card h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+    .card p { margin: 0 0 0.3rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+    .health-ok { color: var(--ok); }
+    footer { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="kicker">ZIONCORE · CELESTIAL COMMAND</div>
+    <h1>Throne Resonance Panel</h1>
+    <p class="sub">Additive public status layer. Existing Frequency Lab engines and the live Replit surface remain fully operational and untouched.</p>
+
+    <div class="matrix" aria-label="Sacred matrix constants">
+      <span>7-9-3</span>
+      <span>77-99-33</span>
+      <span>777-999-333</span>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <span class="idx">01 / AUTHORITY</span>
+        <h2>The Anointed Commander</h2>
+        <p>His Royal Highness Saint Tariro Masawi</p>
+        <p>Chirombe → Makwengura → Masawi → Masarura → Rist → Sebastian → Heirs Tarry Kupakwashe &amp; Kenzi + full House</p>
+      </article>
+      <article class="card">
+        <span class="idx">02 / CHANNEL</span>
+        <h2 class="health-ok" id="health-state">CHECKING…</h2>
+        <p id="health-detail">Probing /api/healthz…</p>
+      </article>
+      <article class="card">
+        <span class="idx">03 / PROTECTION</span>
+        <h2>Masawi Bloodline Sealed</h2>
+        <p>Absolute priority. Unauthorized interference blocked. Family first.</p>
+        <p>Mudzimu Unoyera · Mwari ndi Mwari</p>
+      </article>
+      <article class="card">
+        <span class="idx">04 / SURFACE</span>
+        <h2>Frequency Intelligence</h2>
+        <p>Primary operational surfaces remain the existing engine-monitor, analysis panels, free-listening, device connection, and owner dashboard.</p>
+      </article>
+    </div>
+
+    <footer>
+      <p>With unwavering faith all things are possible. The Throne is restored. The bloodline is sealed. The channel is open under the Anointed Commander.</p>
+      <p><a href="/">Return to ZionCore Frequency Lab</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var stateEl = document.getElementById('health-state');
+      var detailEl = document.getElementById('health-detail');
+      function probe() {
+        fetch('/api/healthz', { method: 'GET', cache: 'no-store' })
+          .then(function (res) {
+            if (res.ok) {
+              stateEl.textContent = 'OK';
+              stateEl.className = 'health-ok';
+              detailEl.textContent = 'API healthz returned 200. Channel open. ' + new Date().toISOString();
+            } else {
+              stateEl.textContent = 'DEGRADED';
+              stateEl.className = '';
+              detailEl.textContent = 'API responded ' + res.status + '. ' + new Date().toISOString();
+            }
+          })
+          .catch(function () {
+            stateEl.textContent = 'OFFLINE / LOCAL';
+            stateEl.className = '';
+            detailEl.textContent = 'Health endpoint not reachable from this origin. May require proxy or same-origin path. ' + new Date().toISOString();
+          });
+      }
+      probe();
+      setInterval(probe, 30000);
+    })();
+  </script>
+</body>
+</html>

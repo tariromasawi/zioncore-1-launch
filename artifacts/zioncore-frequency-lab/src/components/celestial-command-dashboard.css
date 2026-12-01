@@ -1,0 +1,149 @@
+/* Celestial Command Dashboard — additive styles only */
+.celestial-command {
+  --cc-bg: #0b0f14;
+  --cc-surface: #121820;
+  --cc-border: #1e2a38;
+  --cc-text: #e8eef5;
+  --cc-muted: #8b9bb0;
+  --cc-accent: #7dd3c0;
+  --cc-ok: #3dd68c;
+  --cc-degraded: #f0b429;
+  --cc-offline: #f07178;
+  --cc-unknown: #8b9bb0;
+
+  background: linear-gradient(165deg, #0b0f14 0%, #0f1620 50%, #0b0f14 100%);
+  color: var(--cc-text);
+  border: 1px solid var(--cc-border);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  margin: 1.5rem 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.celestial-command--ok {
+  box-shadow: 0 0 0 1px rgba(61, 214, 140, 0.15), 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+.celestial-command--degraded {
+  box-shadow: 0 0 0 1px rgba(240, 180, 41, 0.2);
+}
+.celestial-command--offline {
+  box-shadow: 0 0 0 1px rgba(240, 113, 120, 0.25);
+}
+
+.cc-header {
+  margin-bottom: 1.25rem;
+}
+.cc-kicker {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cc-accent);
+  margin-bottom: 0.35rem;
+}
+.cc-header h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.cc-subtitle {
+  margin: 0;
+  color: var(--cc-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cc-matrix-band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+.cc-matrix-item {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(125, 211, 192, 0.08);
+  border: 1px solid rgba(125, 211, 192, 0.25);
+  color: var(--cc-accent);
+  font-size: 0.85rem;
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.cc-card {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+.cc-card-index {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cc-muted);
+  margin-bottom: 0.45rem;
+}
+.cc-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.cc-card p {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--cc-muted);
+}
+.cc-lineage {
+  font-size: 0.78rem !important;
+  opacity: 0.9;
+}
+.cc-timestamp {
+  font-size: 0.75rem !important;
+  font-variant-numeric: tabular-nums;
+}
+.cc-seal {
+  color: var(--cc-accent) !important;
+  font-weight: 500;
+}
+
+.celestial-command--ok .cc-card h3[data-testid="celestial-health-state"] {
+  color: var(--cc-ok);
+}
+.celestial-command--degraded .cc-card h3[data-testid="celestial-health-state"] {
+  color: var(--cc-degraded);
+}
+.celestial-command--offline .cc-card h3[data-testid="celestial-health-state"] {
+  color: var(--cc-offline);
+}
+.celestial-command--unknown .cc-card h3[data-testid="celestial-health-state"] {
+  color: var(--cc-unknown);
+}
+
+.cc-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--cc-border);
+  font-size: 0.8rem;
+  color: var(--cc-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .celestial-command {
+    padding: 1.25rem 1rem;
+  }
+  .cc-header h2 {
+    font-size: 1.25rem;
+  }
+}
