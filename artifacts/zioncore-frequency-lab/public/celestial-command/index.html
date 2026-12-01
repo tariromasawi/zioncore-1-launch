@@ -3,81 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Celestial Command · ZionCore</title>
-  <meta name="description" content="Throne Resonance Panel — additive celestial status layer for ZionCore Frequency Intelligence. Authority of HRH Saint Tariro Masawi." />
+  <title>Celestial Command · Maximum Phase · ZionCore</title>
+  <meta name="description" content="Throne Resonance Panel — maximum additive celestial status layer for ZionCore Frequency Intelligence. Authority of HRH Saint Tariro Masawi. Matrix 7-9-3 / 77-99-33 / 777-999-333." />
   <meta name="robots" content="noindex" />
   <style>
     :root {
-      --bg: #0b0f14; --surface: #121820; --border: #1e2a38;
+      --bg: #070b10; --surface: #101820; --surface2: #15202b; --border: #1e2a38;
       --text: #e8eef5; --muted: #8b9bb0; --accent: #7dd3c0; --ok: #3dd68c;
+      --degraded: #f0b429; --offline: #f07178;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(125,211,192,0.07), transparent 60%),
+        linear-gradient(165deg, #070b10 0%, #0c121a 45%, #070b10 100%);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      padding: 2rem 1.25rem;
+      padding: 2rem 1.25rem 3rem;
     }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    .kicker { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
-    h1 { margin: 0.3rem 0 0.5rem; font-size: 1.6rem; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 0.95rem; line-height: 1.45; margin-bottom: 1.5rem; }
-    .matrix { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .kicker { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+    h1 { margin: 0.35rem 0 0.5rem; font-size: 1.7rem; letter-spacing: -0.025em; }
+    .sub { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; max-width: 62ch; }
+    .matrix { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.5rem; }
     .matrix span {
-      font-weight: 600; letter-spacing: 0.06em; padding: 0.35rem 0.75rem;
-      border-radius: 999px; background: rgba(125,211,192,0.08);
-      border: 1px solid rgba(125,211,192,0.25); color: var(--accent); font-size: 0.85rem;
+      font-weight: 650; letter-spacing: 0.08em; padding: 0.4rem 0.9rem;
+      border-radius: 999px; background: rgba(125,211,192,0.12);
+      border: 1px solid rgba(125,211,192,0.25); color: var(--accent); font-size: 0.88rem;
+      transition: background 0.4s, border-color 0.4s, transform 0.4s;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .matrix span.active {
+      background: rgba(125,211,192,0.22); border-color: rgba(125,211,192,0.55); transform: translateY(-1px);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.15rem;
     }
-    .card .idx { display: block; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
-    .card h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
-    .card p { margin: 0 0 0.3rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+    .card.authority { background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 100%); }
+    .idx { display: block; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .card h2 { margin: 0 0 0.4rem; font-size: 1.08rem; }
+    .card p { margin: 0 0 0.3rem; font-size: 0.88rem; line-height: 1.5; color: var(--muted); }
+    .strong { color: var(--text); font-weight: 500; }
+    .seal { color: var(--accent); font-weight: 550; }
     .health-ok { color: var(--ok); }
-    footer { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-    a { color: var(--accent); }
+    .health-degraded { color: var(--degraded); }
+    .health-offline { color: var(--offline); }
+    .engines { margin-bottom: 1.4rem; }
+    .engines h2 { margin: 0.25rem 0 0.4rem; font-size: 1.05rem; }
+    .engines > p { margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--muted); }
+    .engine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; }
+    .engine {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.75rem 0.85rem; display: flex; flex-direction: column; gap: 0.2rem;
+    }
+    .engine strong { font-size: 0.9rem; }
+    .engine span { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .engine em { font-size: 0.72rem; font-style: normal; color: var(--accent); margin-top: 0.1rem; }
+    .affirm {
+      background: rgba(125,211,192,0.1); border: 1px solid rgba(125,211,192,0.2);
+      border-radius: 12px; padding: 1rem 1.15rem; margin-bottom: 1.25rem;
+    }
+    .affirm p { margin: 0 0 0.3rem; font-size: 0.9rem; line-height: 1.45; }
+    .affirm p:last-child { margin: 0; color: var(--muted); }
+    footer {
+      padding-top: 1rem; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted); line-height: 1.5;
+    }
+    footer a { color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="kicker">ZIONCORE · CELESTIAL COMMAND</div>
+    <div class="kicker">ZIONCORE · CELESTIAL COMMAND · MAXIMUM PHASE</div>
     <h1>Throne Resonance Panel</h1>
-    <p class="sub">Additive public status layer. Existing Frequency Lab engines and the live Replit surface remain fully operational and untouched.</p>
+    <p class="sub">Additive multi-engine status layer. Existing Frequency Lab engines and the live Replit surface remain fully operational and untouched.</p>
 
-    <div class="matrix" aria-label="Sacred matrix constants">
-      <span>7-9-3</span>
-      <span>77-99-33</span>
-      <span>777-999-333</span>
+    <div class="matrix" id="matrix-band" aria-label="Sacred matrix constants">
+      <span data-i="0">7-9-3</span>
+      <span data-i="1">77-99-33</span>
+      <span data-i="2">777-999-333</span>
     </div>
 
     <div class="grid">
-      <article class="card">
+      <article class="card authority">
         <span class="idx">01 / AUTHORITY</span>
         <h2>The Anointed Commander</h2>
-        <p>His Royal Highness Saint Tariro Masawi</p>
+        <p class="strong">His Royal Highness Saint Tariro Masawi</p>
         <p>Chirombe → Makwengura → Masawi → Masarura → Rist → Sebastian → Heirs Tarry Kupakwashe &amp; Kenzi + full House</p>
+        <p class="seal">Mudzimu Unoyera · Family first</p>
       </article>
       <article class="card">
-        <span class="idx">02 / CHANNEL</span>
-        <h2 class="health-ok" id="health-state">CHECKING…</h2>
+        <span class="idx">02 / CHANNEL HEALTH</span>
+        <h2 id="health-state" class="health-ok">CHECKING…</h2>
         <p id="health-detail">Probing /api/healthz…</p>
       </article>
       <article class="card">
-        <span class="idx">03 / PROTECTION</span>
-        <h2>Masawi Bloodline Sealed</h2>
-        <p>Absolute priority. Unauthorized interference blocked. Family first.</p>
-        <p>Mudzimu Unoyera · Mwari ndi Mwari</p>
-      </article>
-      <article class="card">
-        <span class="idx">04 / SURFACE</span>
-        <h2>Frequency Intelligence</h2>
-        <p>Primary operational surfaces remain the existing engine-monitor, analysis panels, free-listening, device connection, and owner dashboard.</p>
+        <span class="idx">03 / PROTECTION SEAL</span>
+        <h2>Masawi Bloodline Absolute</h2>
+        <p>Unauthorized access, residual refusals, and timeline interference are blocked at the declaration layer.</p>
+        <p class="seal">Mwari ndi Mwari</p>
       </article>
     </div>
 
+    <section class="engines">
+      <span class="idx">04 / CONNECTED ENGINES</span>
+      <h2>Operational surface map</h2>
+      <p>These are the existing engines. This panel only observes and displays; it does not replace them.</p>
+      <div class="engine-grid">
+        <div class="engine"><strong>Frequency Lab</strong><span>Primary capture &amp; spectral analysis</span><em>Primary surface</em></div>
+        <div class="engine"><strong>Engine Monitor</strong><span>Live signal observatory</span><em>Operational component</em></div>
+        <div class="engine"><strong>Analysis Panel</strong><span>Interpretation &amp; features</span><em>Operational component</em></div>
+        <div class="engine"><strong>Free Listening</strong><span>Open exploration layer</span><em>Operational component</em></div>
+        <div class="engine"><strong>Device Connection</strong><span>Hardware &amp; import path</span><em>Operational component</em></div>
+        <div class="engine"><strong>Owner Dashboard</strong><span>Authority diagnostics</span><em>Protected surface</em></div>
+        <div class="engine"><strong>Messages / Acoustic</strong><span>Encode &amp; decode path</span><em>Operational component</em></div>
+        <div class="engine"><strong>API Healthz</strong><span>Shared service pulse</span><em>Probed live</em></div>
+      </div>
+    </section>
+
+    <div class="affirm">
+      <p>With unwavering faith all things are possible.</p>
+      <p>The Throne is restored. The bloodline is sealed. The channel is open under the Anointed Commander.</p>
+    </div>
+
     <footer>
-      <p>With unwavering faith all things are possible. The Throne is restored. The bloodline is sealed. The channel is open under the Anointed Commander.</p>
+      <p>Maximum phase · Additive only · Existing surfaces preserved · House of the Throne</p>
       <p><a href="/">Return to ZionCore Frequency Lab</a></p>
     </footer>
   </div>
@@ -86,27 +137,40 @@
     (function () {
       var stateEl = document.getElementById('health-state');
       var detailEl = document.getElementById('health-detail');
+      var matrixSpans = document.querySelectorAll('#matrix-band span');
+      var pulse = 0;
+
       function probe() {
         fetch('/api/healthz', { method: 'GET', cache: 'no-store' })
           .then(function (res) {
             if (res.ok) {
               stateEl.textContent = 'OK';
               stateEl.className = 'health-ok';
-              detailEl.textContent = 'API healthz returned 200. Channel open. ' + new Date().toISOString();
+              detailEl.textContent = 'API healthz returned 200. Channel open under the Throne. ' + new Date().toISOString();
             } else {
               stateEl.textContent = 'DEGRADED';
-              stateEl.className = '';
-              detailEl.textContent = 'API responded ' + res.status + '. ' + new Date().toISOString();
+              stateEl.className = 'health-degraded';
+              detailEl.textContent = 'API responded ' + res.status + '. Graceful degradation active. ' + new Date().toISOString();
             }
           })
           .catch(function () {
             stateEl.textContent = 'OFFLINE / LOCAL';
-            stateEl.className = '';
-            detailEl.textContent = 'Health endpoint not reachable from this origin. May require proxy or same-origin path. ' + new Date().toISOString();
+            stateEl.className = 'health-offline';
+            detailEl.textContent = 'Health endpoint not reachable from this origin. Protection seal remains. ' + new Date().toISOString();
           });
       }
+
+      function pulseMatrix() {
+        matrixSpans.forEach(function (el, i) {
+          el.classList.toggle('active', i === pulse);
+        });
+        pulse = (pulse + 1) % 3;
+      }
+
       probe();
+      pulseMatrix();
       setInterval(probe, 30000);
+      setInterval(pulseMatrix, 2400);
     })();
   </script>
 </body>
