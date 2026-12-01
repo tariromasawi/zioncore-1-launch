@@ -1893,6 +1893,10 @@ function WalletRoute() {
   </Shell>;
 }
 
+function RevelationsRoute() {
+  return <Shell><ErrorBoundary><Suspense fallback={<RouteLoadingFallback />}><RevelationStream /></Suspense></ErrorBoundary></Shell>;
+}
+
 function DiscoverRoute() {
   return <Shell><ErrorBoundary><Suspense fallback={<RouteLoadingFallback />}><DiscoverPage /></Suspense></ErrorBoundary></Shell>;
 }
@@ -2019,7 +2023,7 @@ function App() {
     <PwaInstallPrompt />
     <NavigationEffects />
     <ConstellationProvider>
-    <Switch><Route path="/" component={LabPage} /><Route path="/revelations" component={RevelationStream} /><Route path="/discover" component={DiscoverRoute} /><Route path="/cards" component={SignalCardsRoute} /><Route path="/history" component={HistoryPage} /><Route path="/history/:id" component={DetailPage} /><Route path="/messages" component={MessagesRoute} /><Route path="/devices" component={DevicesRoute} /><Route path="/premium" component={PremiumRoute} /><Route path="/admin" component={OwnerRoute} /><Route path="/owner" component={OwnerRoute} /><Route path="/dashboard" component={WalletRoute} /><Route path="/wallet" component={WalletRoute} /><Route component={NotFound} /></Switch>
+    <Switch><Route path="/" component={LabPage} /><Route path="/revelations" component={RevelationsRoute} /><Route path="/discover" component={DiscoverRoute} /><Route path="/cards" component={SignalCardsRoute} /><Route path="/history" component={HistoryPage} /><Route path="/history/:id" component={DetailPage} /><Route path="/messages" component={MessagesRoute} /><Route path="/devices" component={DevicesRoute} /><Route path="/premium" component={PremiumRoute} /><Route path="/admin" component={OwnerRoute} /><Route path="/owner" component={OwnerRoute} /><Route path="/dashboard" component={WalletRoute} /><Route path="/wallet" component={WalletRoute} /><Route component={NotFound} /></Switch>
     </ConstellationProvider>
     <footer className="zc-copyright">© HRH Saint Tariro Masawi and HRH Tarry Kupakwashe Masawi and Entire Masawi bloodline past, present and future.</footer>
   </AuthContext.Provider>;

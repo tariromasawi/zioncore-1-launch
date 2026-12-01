@@ -397,7 +397,7 @@ export function useProphecyEngine() {
       engine.processSpectralAnalysis({
         correlationMatrix: analysis.correlationMatrix,
         principalDirection: analysis.principalDirection || [],
-        principalVarianceShare: analysis.principalVarianceShare,
+        principalVarianceShare: analysis.principalVarianceShare ?? null,
       });
     }
   };
