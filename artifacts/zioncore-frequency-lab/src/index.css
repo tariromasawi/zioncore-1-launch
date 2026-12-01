@@ -407,6 +407,7 @@
 .nav-account-dashboard-label { color:#a78448;font:700 8px var(--app-font-mono);text-transform:uppercase;white-space:nowrap; }
 .mobile-account-actions { display:none; }
 .page-wrap { width:min(1120px,calc(100% - 40px));margin:0 auto;padding:46px 0 72px; }
+.zc-copyright { width:min(1120px,calc(100% - 40px));margin:0 auto;padding:20px 0;color:#526660;font-size:12px;line-height:1.6;border-top:1px solid #dbd5c8; }
 .eyebrow { color:#7c8984;font:11px var(--app-font-mono);letter-spacing:.14em;text-transform:uppercase; }
 .page-title { font:clamp(38px,5vw,58px)/.98 var(--app-font-serif);font-weight:400;letter-spacing:-.025em;color:#20383d;margin:13px 0 12px; }
 .lead { color:#71807e;font-size:14px;line-height:1.7;max-width:580px;margin:0; }
