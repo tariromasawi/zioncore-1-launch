@@ -356,16 +356,20 @@ function LabPage() {
       <div className="eyebrow">Observation instrument / 01</div>
       <h1 className="page-title">Listen closely.<br />Measure honestly.</h1>
       <p className="lead">A quiet place to observe sound through your microphone. Free local capture and measurement need no account or payment; every reading stays in this tab, separate from personal meaning.</p>
-      <section className="panel" aria-labelledby="shared-api-title">
-        <div className="panel-head"><span className="panel-title" id="shared-api-title">Shared API · 7-9-3 matrix</span><Activity size={16} color="#758681" /></div>
-        <div className="section-body">
-          <p className="empty-inline" role="status" aria-live="polite">
+      <section className="matrix-connection" aria-labelledby="shared-api-title">
+        <div className="matrix-connection-copy">
+          <div className="eyebrow">7-9-3 · connection desk</div>
+          <h2 id="shared-api-title">Shared API</h2>
+          <p role="status" aria-live="polite">
             {apiHealth === 'idle' && 'Check whether the shared API responds. Local measurements do not depend on it.'}
             {apiHealth === 'checking' && 'Checking the shared API…'}
             {apiHealth === 'ready' && 'The shared API health endpoint responded. Individual services may still be unavailable.'}
             {apiHealth === 'error' && 'The shared API could not be verified. Check the connection and try again; local measurements remain available.'}
           </p>
           <button type="button" className="btn btn-subtle" onClick={() => void checkApi()} disabled={apiHealth === 'checking'} data-testid="button-check-shared-api">Check shared API</button>
+        </div>
+        <div className="matrix-connection-seal" aria-hidden="true">
+          <span>77</span><span>99</span><span>33</span>
         </div>
       </section>
       <section className="genesis-foundation" aria-labelledby="genesis-foundation-title" data-testid="panel-genesis-foundation">
