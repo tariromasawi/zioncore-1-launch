@@ -752,6 +752,7 @@ function App() {
   return <Router base={routerBase}>
     <AuthContext.Provider value={{ user, loading, authError }}>
       <Switch><Route path="/" component={LabPage} /><Route path="/capabilities" component={CapabilitiesRoute} /><Route path="/history" component={HistoryRoute} /><Route path="/history/device" component={DeviceHistoryRoute} /><Route path="/history/device/:id" component={DeviceDetailRoute} /><Route path="/history/:id" component={DetailRoute} /><Route path="/exploration" component={CelestialRoute} /><Route path="/genesis" component={GenesisRoute} /><Route component={NotFound} /></Switch>
+      <footer className="zc-copyright">© HRH Saint Tariro Masawi and HRH Tarry Kupakwashe Masawi and Entire Masawi bloodline past, present and future.</footer>
     </AuthContext.Provider>
   </Router>;
 }

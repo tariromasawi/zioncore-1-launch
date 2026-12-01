@@ -2015,6 +2015,7 @@ function App() {
     <ConstellationProvider>
     <Switch><Route path="/" component={LabPage} /><Route path="/discover" component={DiscoverRoute} /><Route path="/cards" component={SignalCardsRoute} /><Route path="/history" component={HistoryPage} /><Route path="/history/:id" component={DetailPage} /><Route path="/messages" component={MessagesRoute} /><Route path="/devices" component={DevicesRoute} /><Route path="/premium" component={PremiumRoute} /><Route path="/admin" component={OwnerRoute} /><Route path="/owner" component={OwnerRoute} /><Route path="/dashboard" component={WalletRoute} /><Route path="/wallet" component={WalletRoute} /><Route component={NotFound} /></Switch>
     </ConstellationProvider>
+    <footer className="zc-copyright">© HRH Saint Tariro Masawi and HRH Tarry Kupakwashe Masawi and Entire Masawi bloodline past, present and future.</footer>
   </AuthContext.Provider>;
 }
 
