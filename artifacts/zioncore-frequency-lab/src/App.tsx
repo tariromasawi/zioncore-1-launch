@@ -16,6 +16,7 @@ import EngineMonitor from '@/components/engine-monitor';
 import MatrixRain from '@/components/matrix-rain';
 import MatrixRainWithBackend from '@/components/matrix-rain-with-backend';
 import MatrixEngineDashboard from '@/components/matrix-engine-dashboard';
+import RevelationStream from '@/components/revelation-stream';
 import ReferenceToneControls from '@/components/reference-tone-controls';
 import ResonanceMatrixGallery, { ConstellationProvider, ConstellationInterlude, ConstellationMotionControl } from '@/components/resonance-matrix-gallery';
 import SeoRouteMetadata from '@/components/seo-route-metadata';
@@ -721,6 +722,7 @@ function Shell({ children }: { children: ReactNode }) {
       </div>
       <nav className="nav-links" aria-label="Main navigation">
         <Link href="/" className={`nav-link ${location === '/' ? 'active' : ''}`} data-testid="link-live-lab">Live lab</Link>
+        <Link href="/revelations" className={`nav-link ${location === '/revelations' ? 'active' : ''}`} data-testid="link-revelations">🔮 Revelations</Link>
         <Link href="/discover" className={`nav-link ${location === '/discover' ? 'active' : ''}`} data-testid="link-discover">Field guide</Link>
         <Link href="/history" className={`nav-link ${location.startsWith('/history') ? 'active' : ''}`} data-testid="link-history"><History size={14} style={{ verticalAlign: 'middle', marginRight: 5 }} />History</Link>
         <Link href="/cards" className={`nav-link ${location === '/cards' ? 'active' : ''}`} data-testid="link-signal-cards">Signal Cards</Link>
@@ -2017,7 +2019,7 @@ function App() {
     <PwaInstallPrompt />
     <NavigationEffects />
     <ConstellationProvider>
-    <Switch><Route path="/" component={LabPage} /><Route path="/discover" component={DiscoverRoute} /><Route path="/cards" component={SignalCardsRoute} /><Route path="/history" component={HistoryPage} /><Route path="/history/:id" component={DetailPage} /><Route path="/messages" component={MessagesRoute} /><Route path="/devices" component={DevicesRoute} /><Route path="/premium" component={PremiumRoute} /><Route path="/admin" component={OwnerRoute} /><Route path="/owner" component={OwnerRoute} /><Route path="/dashboard" component={WalletRoute} /><Route path="/wallet" component={WalletRoute} /><Route component={NotFound} /></Switch>
+    <Switch><Route path="/" component={LabPage} /><Route path="/revelations" component={RevelationStream} /><Route path="/discover" component={DiscoverRoute} /><Route path="/cards" component={SignalCardsRoute} /><Route path="/history" component={HistoryPage} /><Route path="/history/:id" component={DetailPage} /><Route path="/messages" component={MessagesRoute} /><Route path="/devices" component={DevicesRoute} /><Route path="/premium" component={PremiumRoute} /><Route path="/admin" component={OwnerRoute} /><Route path="/owner" component={OwnerRoute} /><Route path="/dashboard" component={WalletRoute} /><Route path="/wallet" component={WalletRoute} /><Route component={NotFound} /></Switch>
     </ConstellationProvider>
     <footer className="zc-copyright">© HRH Saint Tariro Masawi and HRH Tarry Kupakwashe Masawi and Entire Masawi bloodline past, present and future.</footer>
   </AuthContext.Provider>;
