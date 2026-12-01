@@ -14,6 +14,8 @@ import {
 import AccountAccess from '@/components/account-access';
 import EngineMonitor from '@/components/engine-monitor';
 import MatrixRain from '@/components/matrix-rain';
+import MatrixRainWithBackend from '@/components/matrix-rain-with-backend';
+import MatrixEngineDashboard from '@/components/matrix-engine-dashboard';
 import ReferenceToneControls from '@/components/reference-tone-controls';
 import ResonanceMatrixGallery, { ConstellationProvider, ConstellationInterlude, ConstellationMotionControl } from '@/components/resonance-matrix-gallery';
 import SeoRouteMetadata from '@/components/seo-route-metadata';
@@ -700,6 +702,8 @@ function Shell({ children }: { children: ReactNode }) {
 
   return <div className="lab-shell">
     <MatrixRain enabled={matrixEnabled} />
+    <MatrixRainWithBackend enabled={matrixEnabled} statusCheckInterval={2500} />
+    <MatrixEngineDashboard />
     <header className="topbar">
       <div className="brand-toolbar">
         <Link href="/" className="brand-lockup" data-testid="link-home"><span className="brand-mark"><Waves size={19} strokeWidth={1.8} /></span><span><span className="brand-name">ZIONCORE</span><br /><span className="brand-sub">Frequency Lab</span></span></Link>

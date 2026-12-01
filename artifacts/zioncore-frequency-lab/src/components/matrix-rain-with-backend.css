@@ -1,0 +1,151 @@
+.matrix-rain-with-backend {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
+/* Backend status indicator */
+.matrix-status-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  letter-spacing: 0.05em;
+  z-index: 999;
+  pointer-events: auto;
+  padding: 6px 12px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+  background-color: rgba(10, 20, 20, 0.6);
+  transition: all 200ms ease-out;
+}
+
+.matrix-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Healthy status: celestial cyan/gold */
+.matrix-status-healthy {
+  color: rgba(166, 127, 65, 0.9);
+  border: 1px solid rgba(166, 127, 65, 0.3);
+}
+
+.matrix-status-healthy .matrix-status-dot {
+  background-color: rgba(76, 175, 175, 0.9);
+  box-shadow: 0 0 8px rgba(76, 175, 175, 0.6);
+}
+
+/* Degraded status: amber/caution */
+.matrix-status-degraded {
+  color: rgba(255, 165, 0, 0.9);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+}
+
+.matrix-status-degraded .matrix-status-dot {
+  background-color: rgba(255, 165, 0, 0.9);
+  box-shadow: 0 0 8px rgba(255, 165, 0, 0.6);
+  animation: pulse-dot-warning 1.5s ease-in-out infinite;
+}
+
+/* Offline status: crimson/warning */
+.matrix-status-offline {
+  color: rgba(220, 20, 60, 0.9);
+  border: 1px solid rgba(220, 20, 60, 0.3);
+}
+
+.matrix-status-offline .matrix-status-dot {
+  background-color: rgba(220, 20, 60, 0.9);
+  box-shadow: 0 0 8px rgba(220, 20, 60, 0.6);
+  animation: pulse-dot-critical 1s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulse-dot-warning {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes pulse-dot-critical {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  75% {
+    opacity: 0.5;
+    transform: scale(1.1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .matrix-status-indicator {
+    bottom: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    font-size: 0.65rem;
+  }
+
+  .matrix-status-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .matrix-status-dot,
+  .matrix-status-healthy .matrix-status-dot,
+  .matrix-status-degraded .matrix-status-dot,
+  .matrix-status-offline .matrix-status-dot {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
