@@ -9,6 +9,7 @@ import {
 import AccountAccess from '@/components/account-access';
 import AnalysisPanel from '@/components/analysis-panel';
 import { analyzeMeasurement, type Explanation } from '@/lib/ai-analysis';
+import { checkSharedApiHealth } from '@/lib/api-health';
 import { ANONYMOUS_RESEARCH_SCOPE } from '@/lib/celestial-experiment';
 import {
   deleteCloudObservations,
@@ -253,6 +254,7 @@ function LabPage() {
   const [analysis, setAnalysis] = useState<Explanation | null>(null);
   const [analysisLoading, setAnalysisLoading] = useState(false);
   const [analysisError, setAnalysisError] = useState('');
+  const [apiHealth, setApiHealth] = useState<'idle' | 'checking' | 'ready' | 'error'>('idle');
   const engine = useLabEngine(fftSize);
   const hasReading = Boolean(engine.reading);
   useEffect(() => {
@@ -340,11 +342,32 @@ function LabPage() {
     await engine.start();
   };
   const level = engine.reading ? Math.min(100, Math.round(engine.reading.rms * 5000)) : null;
+  const checkApi = async () => {
+    setApiHealth('checking');
+    try {
+      await checkSharedApiHealth();
+      setApiHealth('ready');
+    } catch {
+      setApiHealth('error');
+    }
+  };
   return <Shell>
     <main className="page-wrap">
       <div className="eyebrow">Observation instrument / 01</div>
       <h1 className="page-title">Listen closely.<br />Measure honestly.</h1>
       <p className="lead">A quiet place to observe sound through your microphone. Free local capture and measurement need no account or payment; every reading stays in this tab, separate from personal meaning.</p>
+      <section className="panel" aria-labelledby="shared-api-title">
+        <div className="panel-head"><span className="panel-title" id="shared-api-title">Shared API · 7-9-3 matrix</span><Activity size={16} color="#758681" /></div>
+        <div className="section-body">
+          <p className="empty-inline" role="status" aria-live="polite">
+            {apiHealth === 'idle' && 'Check whether the shared API responds. Local measurements do not depend on it.'}
+            {apiHealth === 'checking' && 'Checking the shared API…'}
+            {apiHealth === 'ready' && 'The shared API health endpoint responded. Individual services may still be unavailable.'}
+            {apiHealth === 'error' && 'The shared API could not be verified. Check the connection and try again; local measurements remain available.'}
+          </p>
+          <button type="button" className="btn btn-subtle" onClick={() => void checkApi()} disabled={apiHealth === 'checking'} data-testid="button-check-shared-api">Check shared API</button>
+        </div>
+      </section>
       <section className="genesis-foundation" aria-labelledby="genesis-foundation-title" data-testid="panel-genesis-foundation">
         <div className="genesis-foundation-mark" aria-hidden="true"><BookOpen size={18} /></div>
         <div className="genesis-foundation-copy">
