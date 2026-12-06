@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Local Signal | Living Observatory</title>
+    <link rel="stylesheet" href="../observatory.css">
+    <script type="module" src="./signal.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">LIVING OBSERVATORY · LOCAL EXPERIMENT</p>
+        <h1>Listen with care</h1>
+        <p class="intro">Explore a measured signal, not a prediction or spiritual diagnosis.</p>
+      </header>
+      <section class="panel" aria-labelledby="measure-heading">
+        <div class="section-title"><h2 id="measure-heading">Microphone spectrum</h2><span class="tag">LOCAL MEASUREMENT</span></div>
+        <p>Your microphone is used only after you press Start and grant permission. Audio is processed in this page and is not recorded or uploaded by this feature.</p>
+        <button id="start" type="button">Start microphone</button>
+        <button id="stop" type="button" disabled>Stop microphone</button>
+        <p class="status" id="reading" role="status">Not listening</p>
+        <dl>
+          <div><dt>Source</dt><dd>Browser microphone and Web Audio analyser</dd></div>
+          <div><dt>Observed</dt><dd id="observed">No measurement</dd></div>
+          <div><dt>Confidence</dt><dd id="confidence">Unknown until measured</dd></div>
+        </dl>
+        <p class="note">The strongest frequency bin is approximate and depends on your microphone, room, and device. It is not a calibrated sound-level or health measurement.</p>
+      </section>
+      <section class="panel" aria-labelledby="outcome-heading">
+        <div class="section-title"><h2 id="outcome-heading">Your outcome</h2><span class="tag">OPTIONAL</span></div>
+        <label for="outcome">Did this measurement help you make a decision?</label>
+        <select id="outcome">
+          <option value="not-recorded">Not recorded</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unknown">Not sure yet</option>
+        </select>
+        <p class="note">Your choice stays in this page unless you choose to download a report. A response is feedback, not proof of an improvement.</p>
+        <button id="download" type="button" disabled>Download last reading</button>
+      </section>
+      <footer><a href="../index.html">Return to the observatory</a></footer>
+    </main>
+  </body>
+</html>
