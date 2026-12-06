@@ -26,3 +26,4 @@ jobs:
         run: |
           node --test artifacts/zioncore-frequency-lab/public/living-observatory/health.test.mjs
           node --test artifacts/zioncore-frequency-lab/public/living-observatory/signal/measurement.test.mjs
+          node --test artifacts/zioncore-frequency-lab/public/living-observatory/signal/outcomes.test.mjs

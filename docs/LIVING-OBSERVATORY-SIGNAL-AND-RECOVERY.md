@@ -16,3 +16,8 @@ deployment secrets using their respective platform backup procedures. Regularly
 restore a copy in an isolated environment, verify integrity and record the
 result. Git history, CI artifacts and this document do not guarantee recovery.
 No independent backup destination or restore test is configured by this change.
+
+The local outcome review accepts up to 50 user-selected reading reports and
+counts their feedback without uploading or retaining the files. Missing and
+invalid reports are identified. The summary is a biased sample, not proof of
+benefit; it neither changes system configuration nor measures missed outcomes.
