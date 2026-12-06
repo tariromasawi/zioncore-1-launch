@@ -1,0 +1,38 @@
+name: Observatory evidence
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/observatory-evidence.yml
+      - scripts/observatory_report.py
+      - scripts/test_observatory_report.py
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Test report generation
+        run: python3 -m unittest discover -s scripts -p test_observatory_report.py
+      - name: Collect workflow evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVATORY_BRANCH: ${{ github.base_ref || github.ref_name }}
+          OBSERVATORY_REPORT_PATH: ${{ runner.temp }}/observatory-report.md
+        run: |
+          python3 scripts/observatory_report.py
+          cat "$OBSERVATORY_REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save dated evidence report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: observatory-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/observatory-report.md
+          retention-days: 90
+          if-no-files-found: error
