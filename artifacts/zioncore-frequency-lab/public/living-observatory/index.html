@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Living Observatory | ZionCore</title>
+    <link rel="stylesheet" href="./observatory.css">
+    <script type="module" src="./observatory.mjs"></script>
+  </head>
+  <body>
+    <canvas id="matrix" aria-hidden="true"></canvas>
+    <main>
+      <header>
+        <p class="eyebrow">ZIONCORE · 7–9–3 ↔ 3–9–7</p>
+        <h1>Living Observatory</h1>
+        <p class="intro">A quiet place to observe what the system can actually tell us.</p>
+      </header>
+      <section class="panel" aria-labelledby="evidence-heading">
+        <div class="section-title"><h2 id="evidence-heading">Live evidence</h2><span class="tag">MEASUREMENT</span></div>
+        <p class="status" id="status" role="status">Connecting to the public API…</p>
+        <dl>
+          <div><dt>Source</dt><dd><code>/api/healthz</code></dd></div>
+          <div><dt>Observed</dt><dd id="observed">Not yet checked</dd></div>
+          <div><dt>Confidence</dt><dd>Direct response only; not overall system health</dd></div>
+        </dl>
+        <button id="refresh" type="button">Check again</button>
+        <p class="note">Checks repeat every 30 seconds while this page is visible. The decorative rain is green when the API reports ok and amber otherwise. No account or microphone is needed.</p>
+      </section>
+      <section class="panel" aria-labelledby="meaning-heading">
+        <div class="section-title"><h2 id="meaning-heading">Interpretation &amp; reflection</h2><span class="tag">NOT MEASUREMENT</span></div>
+        <p>Health checks do not predict events, measure spiritual states, or verify revelations. No interpretation is generated on this page.</p>
+        <p class="note">Protected engine results require their own authorized connections and user consent; they are not displayed here.</p>
+      </section>
+      <footer><a href="/">Return to Frequency Lab</a><span>Your observations stay in this browser session.</span></footer>
+    </main>
+  </body>
+</html>
