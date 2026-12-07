@@ -1,0 +1,29 @@
+name: Observatory guardian
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/observatory-guardian.yml
+      - artifacts/zioncore-frequency-lab/public/living-observatory/**
+      - scripts/addition_only_check.py
+      - scripts/test_addition_only_check.py
+      - scripts/observatory_report.py
+      - scripts/test_observatory_report.py
+
+permissions:
+  contents: read
+
+jobs:
+  observatory-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Test evidence and guard
+        run: |
+          python3 -m unittest discover -s scripts -p test_addition_only_check.py
+          python3 -m unittest discover -s scripts -p test_observatory_report.py
+      - name: Test local measurements
+        run: |
+          node --test artifacts/zioncore-frequency-lab/public/living-observatory/health.test.mjs
+          node --test artifacts/zioncore-frequency-lab/public/living-observatory/signal/measurement.test.mjs
+          node --test artifacts/zioncore-frequency-lab/public/living-observatory/signal/outcomes.test.mjs
