@@ -9,6 +9,9 @@ on:
       - scripts/test_addition_only_check.py
       - scripts/observatory_report.py
       - scripts/test_observatory_report.py
+      - scripts/observatory_repository_backup.py
+      - scripts/test_observatory_repository_backup.py
+      - docs/OBSERVATORY-REPOSITORY-BACKUP.md
 
 permissions:
   contents: read
@@ -22,6 +25,7 @@ jobs:
         run: |
           python3 -m unittest discover -s scripts -p test_addition_only_check.py
           python3 -m unittest discover -s scripts -p test_observatory_report.py
+          python3 -m unittest discover -s scripts -p test_observatory_repository_backup.py
       - name: Test local measurements
         run: |
           node --test artifacts/zioncore-frequency-lab/public/living-observatory/health.test.mjs
