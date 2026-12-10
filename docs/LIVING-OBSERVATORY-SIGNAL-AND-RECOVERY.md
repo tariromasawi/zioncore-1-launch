@@ -17,6 +17,12 @@ restore a copy in an isolated environment, verify integrity and record the
 result. Git history, CI artifacts and this document do not guarantee recovery.
 No independent backup destination or restore test is configured by this change.
 
+A later addition, `scripts/observatory_repository_backup.py`, can write an
+append-only verified Git bundle of local refs to a destination the owner
+chooses. See `docs/OBSERVATORY-REPOSITORY-BACKUP.md`. That tool still does not
+configure an encrypted or offsite destination, and it does not back up
+databases, object storage, or secrets that were never committed.
+
 The local outcome review accepts up to 50 user-selected reading reports and
 counts their feedback without uploading or retaining the files. Missing and
 invalid reports are identified. The summary is a biased sample, not proof of
